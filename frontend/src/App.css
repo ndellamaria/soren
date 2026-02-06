@@ -1,0 +1,76 @@
+.landing-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: white;
+  padding: 2rem;
+}
+
+.phrases-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+  gap: 2rem;
+  height: 70vh;
+}
+
+.phrase {
+  font-family: "Story Script", sans-serif;
+  font-size: 5rem;
+  font-weight: 400;
+  color: #333;
+  text-align: center;
+  max-width: 90vw;
+  line-height: 1.4;
+  opacity: 0;
+  animation: fadeInUp 1s ease-out forwards;
+}
+
+.continue-button {
+  font-family: "Saira Expanded", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #333;
+  text-align: center;
+  margin-top: 2rem;
+  padding: 1rem 2rem;
+  cursor: pointer;
+  opacity: 0;
+  animation: fadeInUp 1s ease-out forwards;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .phrase {
+    font-size: 2rem;
+  }
+
+  .phrases-container {
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .phrase {
+    font-size: 1.5rem;
+  }
+
+  .phrases-container {
+    gap: 1rem;
+  }
+}
