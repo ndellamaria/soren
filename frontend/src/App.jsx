@@ -11,11 +11,19 @@ const ERA_OPTIONS = [
   'Islamic Golden Age',
   'Enlightenment Europe',
 ]
+const SOPHIE_WORLD_QUESTIONS = [
+  'Who are you?',
+  'Where did the world come from?',
+  'What is the difference between a plant, animal and human?',
+]
 
 function App() {
   const [theme, setTheme] = useState(DEFAULT_THEME)
   const [era, setEra] = useState(ERA_OPTIONS[0])
   const [age, setAge] = useState(14)
+  const [showIntro, setShowIntro] = useState(true)
+  const [activeQuestionIndex, setActiveQuestionIndex] = useState(0)
+  const [showContinue, setShowContinue] = useState(false)
 
   const [sessionId, setSessionId] = useState('')
   const [title, setTitle] = useState('')
@@ -35,6 +43,26 @@ function App() {
   const [error, setError] = useState('')
 
   const hasSession = useMemo(() => Boolean(sessionId), [sessionId])
+
+  useEffect(() => {
+    if (!showIntro) return
+
+    const perQuestionMs = 2500
+    const timers = SOPHIE_WORLD_QUESTIONS.map((_, index) =>
+      setTimeout(() => {
+        setActiveQuestionIndex(index)
+      }, index * perQuestionMs),
+    )
+
+    const continueTimer = setTimeout(() => {
+      setShowContinue(true)
+    }, SOPHIE_WORLD_QUESTIONS.length * perQuestionMs)
+
+    return () => {
+      timers.forEach((timer) => clearTimeout(timer))
+      clearTimeout(continueTimer)
+    }
+  }, [showIntro])
 
   useEffect(() => {
     const loadQuoteBook = async () => {
@@ -137,6 +165,23 @@ function App() {
     setQuoteEntry(null)
     setCustomInput('')
     setError('')
+  }
+
+  if (showIntro) {
+    return (
+      <main className="intro-shell">
+        <section className="intro-stage">
+          <p key={activeQuestionIndex} className="intro-question">
+            {SOPHIE_WORLD_QUESTIONS[activeQuestionIndex]}
+          </p>
+          {showContinue && (
+            <button className="intro-continue" onClick={() => setShowIntro(false)}>
+              Continue
+            </button>
+          )}
+        </section>
+      </main>
+    )
   }
 
   return (
