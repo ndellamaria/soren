@@ -1,88 +1,49 @@
 # Soren
 
-Based on the Father of Existentialism, Søren Kierkegaard.
+Interactive storytelling app for learning the history of philosophy with AI agents.
 
-Full-stack application with Python (FastAPI) backend and React frontend.
-
-## Project Structure
-
-```
-soren/
-├── backend/          # FastAPI Python backend
-│   ├── main.py      # Main application file
-│   └── requirements.txt
-├── frontend/         # React + Vite frontend
-│   ├── src/
-│   │   ├── main.jsx
-│   │   ├── App.jsx
-│   │   ├── App.css
-│   │   └── index.css
-│   ├── index.html
-│   ├── package.json
-│   └── vite.config.js
-├── .gitignore
-└── README.md
-```
+- `backend/`: FastAPI API that runs narrator + character agents (`Sophie`, `Alberto`) with dynamic philosopher interjections.
+- `frontend/`: React app where the learner chooses story directions, asks custom questions, views scene images, and browses a quote book.
 
 ## Quick Start
 
-### Backend Setup
+### 1) Backend
 
-1. Navigate to the backend directory:
 ```bash
 cd backend
-```
-
-2. Create and activate a virtual environment:
-```bash
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-```
-
-3. Install dependencies:
-```bash
+python3 -m venv venv
+source venv/bin/activate
 pip install -r requirements.txt
-```
-
-4. Run the server:
-```bash
 uvicorn main:app --reload --port 8000
 ```
 
-API will be available at `http://localhost:8000`
+Backend URL: `http://localhost:8000`
 
-Interactive API docs at `http://localhost:8000/docs`
+### 2) Frontend
 
-### Frontend Setup
-
-1. Navigate to the frontend directory:
 ```bash
 cd frontend
-```
-
-2. Install dependencies:
-```bash
 npm install
-```
-
-3. Run the development server:
-```bash
 npm run dev
 ```
 
-App will be available at `http://localhost:5173`
+Frontend URL: `http://localhost:5173`
 
-## Development
+## Story API
 
-- Backend runs on port 8000
-- Frontend runs on port 5173
-- Frontend proxy is configured to forward `/api` requests to the backend
-- CORS is configured for local development
+- `POST /api/story/start`
+  - body: `{ "theme": "...", "era": "...", "learner_age": 14 }`
+  - returns scene, image URL, transcript, choices, featured quote, and session id.
+- `POST /api/story/step`
+  - body: `{ "session_id": "...", "choice": "...", "user_input": "..." }`
+  - advances dialogue with unscripted turns and possible guest philosopher interjection.
+- `GET /api/story/{session_id}`
+  - returns current state of the running session.
+- `GET /api/quotes`
+  - returns the quote book entries.
 
-## Next Steps
+## Notes
 
-- Add database integration (SQLAlchemy, PostgreSQL)
-- Implement authentication
-- Add more API endpoints
-- Enhance the UI with a component library
-- Add testing (pytest for backend, Vitest for frontend)
+- Set `OPENAI_API_KEY` in `backend/.env` for full AI-agent mode and OpenAI image generation.
+- Optional: set `OPENAI_MODEL` and `OPENAI_IMAGE_MODEL`.
+- If AI/image calls fail or key is missing, backend falls back to local deterministic dialogue and generated SVG scene images so the app remains usable.

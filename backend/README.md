@@ -2,29 +2,25 @@
 
 ## Setup
 
-1. Create a virtual environment:
 ```bash
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-```
-
-2. Install dependencies:
-```bash
+python3 -m venv venv
+source venv/bin/activate
 pip install -r requirements.txt
-```
-
-3. Run the server:
-```bash
 uvicorn main:app --reload --port 8000
 ```
 
-The API will be available at `http://localhost:8000`
+API docs: `http://localhost:8000/docs`
 
-API documentation at `http://localhost:8000/docs`
+## Endpoints
 
-## API Endpoints
+- `GET /` health message
+- `GET /api/quotes` quote book entries
+- `POST /api/story/start` create a new interactive story session
+- `POST /api/story/step` advance one story step using a choice or user question
+- `GET /api/story/{session_id}` get current session state
 
-- `GET /` - Welcome message
-- `GET /api/health` - Health check endpoint
-- `GET /api/items` - Get all items
-- `POST /api/items` - Create a new item
+## Environment
+
+- `OPENAI_API_KEY`: enables AI-agent mode and OpenAI image generation
+- `OPENAI_MODEL`: optional, defaults to `gpt-4`
+- `OPENAI_IMAGE_MODEL`: optional, defaults to `gpt-image-1`
